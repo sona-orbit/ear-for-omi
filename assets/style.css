@@ -362,3 +362,7 @@ html[lang="en"] .arch-card ul li { grid-template-columns: 8.4em 1fr; }
 .wrap.wide { width: min(1320px, 100% - 40px); }
 .wrap.wide .cards.two, .wrap.wide .points, .wrap.wide .roles { max-width: 1120px; margin-left: auto; margin-right: auto; }
 .arch-card.rec ul li b, .arch-card.brain ul li b { color: var(--ink); }
+
+/* crawlable language links (the header <select> is not followed by crawlers) */
+.foot-langs { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; }
+.foot-langs a { color: var(--muted); font-size: .8125rem; }
