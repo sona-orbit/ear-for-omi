@@ -50,3 +50,39 @@
   });
   if (all) all.addEventListener('click', () => show(null));
 })();
+
+// Contact form (support page): goes to the same inbox as the app's 「回報問題」.
+(() => {
+  const f = document.getElementById('contact-form');
+  if (!f) return;
+  const status = f.querySelector('.form-status');
+  const btn = f.querySelector('button[type=submit]');
+  const rnd = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+  let install;
+  try { install = localStorage.getItem('ear-for-omi-web-id') || rnd(); localStorage.setItem('ear-for-omi-web-id', install); } catch (_) { install = rnd(); }
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (f.website.value) return;                       // filled only by bots
+    const mail = f.mail.value.trim(), text = f.text.value.trim();
+    if (!text || !mail) return;
+    btn.disabled = true; btn.textContent = f.dataset.sending; status.textContent = ''; status.className = 'form-status';
+    const body = {
+      token: f.dataset.token, app: f.dataset.app, report_id: 'WEB-' + rnd().slice(0, 8), install_id: 'web-' + install,
+      platform: 'web', app_version: 'website', os: navigator.userAgent.slice(0, 64), device: '', locale: navigator.language || '',
+      note: `【官網留言・${f.kind.value}】\n${text}`, contact: mail, extra: 'page ' + location.pathname,
+    };
+    let ok = false;
+    try {
+      const r = await fetch(f.dataset.url, { method: 'POST', body: JSON.stringify(body) });
+      ok = !!(await r.json()).ok;
+    } catch (_) {}
+    if (ok) {
+      status.textContent = f.dataset.ok.replace('{mail}', mail); status.classList.add('ok');
+      f.text.value = '';
+      if (window.gtag) gtag('event', 'contact_submit', { kind: f.kind.value });
+    } else {
+      status.textContent = f.dataset.err.replace('{mail}', f.dataset.mail); status.classList.add('err');
+    }
+    btn.disabled = false; btn.textContent = f.dataset.send;
+  });
+})();

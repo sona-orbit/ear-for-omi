@@ -2,7 +2,7 @@
 
 Ear for Omi is an independent, third-party iPhone app for the Omi wearable pendant. The app receives the pendant's audio over Bluetooth and sends recordings to a backend you set up yourself, which turns your day into topics, to-dos and memories and sends them back to your phone. The developer runs no server and never handles your data. You need both an Omi pendant and your own backend.
 
-[Website](https://sonaorbit.app/ear-for-omi/) · [App Store (Taiwan)](https://apps.apple.com/tw/app/id6831605497) · [How the backend works](https://sonaorbit.app/ear-for-omi/backend/) · [Support](https://sonaorbit.app/ear-for-omi/support/) · [Privacy](https://sonaorbit.app/ear-for-omi/privacy/)
+[Website](https://sona-orbit.github.io/ear-for-omi/) · [App Store (Taiwan)](https://apps.apple.com/tw/app/id6831605497) · [How the backend works](https://sona-orbit.github.io/ear-for-omi/backend/) · [Support](https://sona-orbit.github.io/ear-for-omi/support/) · [Privacy](https://sona-orbit.github.io/ear-for-omi/privacy/)
 
 ## Features
 
@@ -17,7 +17,7 @@ Ear for Omi is an independent, third-party iPhone app for the Omi wearable penda
 
 ## About this repository
 
-- Source of the Ear for Omi website, served by GitHub Pages at https://sonaorbit.app/ear-for-omi/
+- Source of the Ear for Omi website, served by GitHub Pages at https://sona-orbit.github.io/ear-for-omi/
 - Pages in English and 繁體中文. Static HTML and CSS with a little vanilla JavaScript; no build step on this repository.
 - Published by Sona Orbit. Issues and pull requests are turned off.
 
